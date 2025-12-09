@@ -33,7 +33,7 @@ Usa **Spring Boot**, **Thymeleaf**, **Spring Data JPA**, **Spring Security**, **
 
 ---
 
-## 🚀 Cómo ejecutar la aplicación
+## 🚀 Cómo ejecutar la aplicación (github)
 
 ```bash
 1. Clonar el repositorio:
@@ -41,12 +41,25 @@ Usa **Spring Boot**, **Thymeleaf**, **Spring Data JPA**, **Spring Security**, **
    cd ShoopingCart
 
 2. Ejecutar con Maven:
-    ./mvnw clean spring-boot:run
+    ./mvnw spring-boot:run
 
     o en Windows:
-    mvnw.cmd clean spring-boot:run
+    mvnw.cmd spring-boot:run
 
 3. Una vez iniciada la aplicación, abre en tu navegador:
+    http://localhost:8080/products
+    
+   ```
+
+## 🧰 Cómo ejecutar la aplicación (archivo .zip)
+
+```bash
+1. Descomprimir el archivo ZIP en cualquier carpeta.
+2. Abrir una terminal dentro de la carpeta del proyecto.
+3. Ejecutar el comando (no requiere tener Maven instalado):
+        ./mvnw spring-boot:run
+    (En Windows sería mvnw.cmd spring-boot:run)
+4. Una vez iniciada la aplicación, abre en tu navegador:
     http://localhost:8080/products
     
    ```
