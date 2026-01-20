@@ -23,21 +23,29 @@ public class Product {
 
     private double price;
 
+    // ADD THESE TWO FIELDS:
+    private String description;
+    private Integer quantity = 0; // Default value
+
     // Constructor vacío obligatorio para JPA
     public Product() {
     }
 
     // Constructor con todos los campos
-    public Product(Long id, String name, double price) {
+    public Product(Long id, String name, double price, String description, Integer quantity) {
         this.id = id;
         this.name = name;
         this.price = price;
+        this.description = description;
+        this.quantity = quantity;
     }
 
     // Constructor sin id (para nuevos productos)
-    public Product(String name, double price) {
+    public Product(String name, double price, String description, Integer quantity) {
         this.name = name;
         this.price = price;
+        this.description = description;
+        this.quantity = quantity;
     }
 
     // Getters y Setters
@@ -65,13 +73,32 @@ public class Product {
         this.price = price;
     }
 
-    // Método toString (para la depuración)
+    // ADD THESE GETTERS AND SETTERS:
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public Integer getQuantity() {
+        return quantity;
+    }
+
+    public void setQuantity(Integer quantity) {
+        this.quantity = quantity;
+    }
+
+    // Método toString
     @Override
     public String toString() {
         return "Product{" +
                 "id=" + id +
                 ", name='" + name + '\'' +
                 ", price=" + price +
+                ", description='" + description + '\'' +
+                ", quantity=" + quantity +
                 '}';
     }
 }

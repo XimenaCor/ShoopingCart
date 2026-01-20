@@ -11,24 +11,22 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
-          .authorizeHttpRequests(auth -> auth
-              .requestMatchers("/", "/products/**", "/cart/**", "/login",
-                               "/css/**", "/js/**", "/images/**").permitAll()
-              .requestMatchers("/admin/**").hasRole("ADMIN")
-              .anyRequest().authenticated()
-          )
-          .formLogin(form -> form
-              .loginPage("/login")
-              .loginProcessingUrl("/login")
-              .defaultSuccessUrl("/products", true)
-              .permitAll()
-          )
-          .logout(logout -> logout
-              .logoutUrl("/logout")
-              .logoutSuccessUrl("/login?logout")
-              .permitAll()
-          )
-          .csrf(csrf -> csrf.disable());
+                .authorizeHttpRequests(auth -> auth
+                        .requestMatchers("/", "/products/**", "/cart/**", "/login",
+                                "/css/**", "/js/**", "/images/**", "/api/products/**")
+                        .permitAll()
+                        .requestMatchers("/admin/**").hasRole("ADMIN")
+                        .anyRequest().authenticated())
+                .formLogin(form -> form
+                        .loginPage("/login")
+                        .loginProcessingUrl("/login")
+                        .defaultSuccessUrl("/products", true)
+                        .permitAll())
+                .logout(logout -> logout
+                        .logoutUrl("/logout")
+                        .logoutSuccessUrl("/login?logout")
+                        .permitAll())
+                .csrf(csrf -> csrf.disable());
 
         return http.build();
     }
